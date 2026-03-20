@@ -1,0 +1,7 @@
+<h2>HR Vault - Secure Login</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Login to Secure Area</button>
+</form>
+<p><i>Authorized Personnel Only. All access is logged.</i></p>

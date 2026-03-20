@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HR Vault - Secure Access</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .header { display: flex; justify-content: space-between; align-items: center; }
+        .secure-badge { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Employee Financial Records <span class="secure-badge">(Decrypted View)</span></h2>
+        <p>Logged in as: <strong>{{ user.username }}</strong></p>
+    </div>
+    
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Bank Account (Sensitive)</th>
+            <th>Annual Salary (Sensitive)</th>
+        </tr>
+        {% for emp in employees %}
+        <tr>
+            <td>{{ emp.employee_name }}</td>
+            <td>{{ emp.department }}</td>
+            <td>{{ emp.bank_account_number }}</td>
+            <td>${{ emp.annual_salary }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="{% url 'logout' %}">Logout</a>
+</body>
+</html>
